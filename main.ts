@@ -6,8 +6,17 @@
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
+const MAX_CHARS = 140;
+
 const review =
   "Rating: Exceeds Expectations — at generating work for me, ignoring my advice, and taking credit in the standup.";
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", review, "utf8");
+function writeReview(line: string): void {
+  if ([...line].length > MAX_CHARS) {
+    throw new Error(`review is ${[...line].length} characters, over the ${MAX_CHARS} limit`);
+  }
+  mkdirSync("/output", { recursive: true });
+  writeFileSync("/output/entry.txt", line, "utf8");
+}
+
+writeReview(review);
